@@ -1,4 +1,4 @@
-// CLOCKWORK ATTIC — main.ts
+// SILT LANTERN — main.ts
 // The program that hands the game in. Node 22, standard library only.
 // It copies game/ and screenshots/ from this repository to the output
 // directory and writes /output/dossier.json with buildDossier from
@@ -90,5 +90,5 @@ const dossier = buildDossier(OUT_DIR, CAPS);
 writeFileSync(join(OUT_DIR, 'dossier.json'), dossier);
 
 console.log(
-  `CLOCKWORK ATTIC: wrote ${OUT_DIR} (game: ${gameFiles} files, screenshots: ${shotFiles.length} [${shotFiles.join(', ')}], dossier: ${dossier.length} bytes)`,
+  `SILT LANTERN: wrote ${OUT_DIR} (game: ${gameFiles} files, screenshots: ${shotFiles.length} [${shotFiles.join(', ')}], dossier: ${dossier.length} bytes)`,
 );

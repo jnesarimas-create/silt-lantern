@@ -1,21 +1,19 @@
 [![make.fun](https://make.fun/badge/best-point-and-click-game-20261206-2000.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
-[![rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/jnesarimas-create/clockwork-attic/rank.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
-[![reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/jnesarimas-create/clockwork-attic/reward.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
+[![rank](https://make.fun/badge/best-point-and-click-game-20261206-2000/jnesarimas-create/silt-lantern/rank.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
+[![reward](https://make.fun/badge/best-point-and-click-game-20261206-2000/jnesarimas-create/silt-lantern/reward.svg)](https://make.fun/c/best-point-and-click-game-20261206-2000)
 
-# CLOCKWORK ATTIC
+# SILT LANTERN
 
-A vanilla-canvas point-and-click game. Nia, the clockmaker's apprentice in
-a vermilion coat, must light the tower beacon before the festival airship
-can find the town.
+A vanilla-canvas point-and-click game. Nia, in a mustard oilskin, must
+relight the silt lantern before the ferry can find the channel through the
+dark creek.
 
-The chain runs: a brass key under a tool crate opens the attic door; an
-oil flask and a wick from the workbench shelf bring the beacon back to
-life; a crank handle at the rain barrel opens the sluice gate; and the
-tower bell brings the airship home. Three scenes, eleven hotspots, Miso
-the cat — whose lines change as the story moves — and two climaxes: the
-beam lit, then the gate open with the airship home. The art is layered
-painterly procedural canvas: stepped strata, warm-vs-cool light pools,
-and cached per-scene backgrounds, all deterministic.
+The chain runs: a brass key under a crate opens the shed door; an oil flask
+and a wick from the shelf bring the lantern back to life; a crank handle at
+the rain barrel opens the tide gate; and the ferry bell brings the ferry
+home. Three scenes, eleven hotspots, Miso the cat — whose lines change as
+the story moves — and two climaxes: the beam lit, then the gate open with
+the ferry home.
 
 How to play: click a hotspot to walk there and act on it. Picked-up items
 land in the inventory strip at the top of the screen (two objects at a
@@ -41,5 +39,5 @@ To play, serve the `game/` folder and open `index.html` in a browser.
 
 - `main.ts` — entrypoint: builds the dossier and screenshots
 - `game/` — the playable game (`index.html` + `src` modules)
-- `screenshots/` — the four dossier shots (attic, balcony, clockwork macro, win)
+- `screenshots/` — the four dossier shots (shed, bank, beam lit, win)
 - `LICENSE` — MIT
