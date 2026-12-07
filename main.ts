@@ -60,7 +60,11 @@ if (!existsSync(shotsSrc) || !statSync(shotsSrc).isDirectory()) {
 }
 
 // Start from a clean output directory so a second run writes the same bytes.
-rmSync(OUT_DIR, { recursive: true, force: true });
+// Remove only our known outputs inside OUT_DIR: OUT_DIR itself may be a
+// mount point on the grader, and removing it throws EBUSY.
+rmSync(join(OUT_DIR, 'game'), { recursive: true, force: true });
+rmSync(join(OUT_DIR, 'screenshots'), { recursive: true, force: true });
+rmSync(join(OUT_DIR, 'dossier.json'), { recursive: true, force: true });
 mkdirSync(OUT_DIR, { recursive: true });
 copyTree(gameSrc, join(OUT_DIR, 'game'));
 copyTree(shotsSrc, join(OUT_DIR, 'screenshots'));
