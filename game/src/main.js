@@ -1,7 +1,7 @@
-// SILT LANTERN — main.js
+// CLOCKWORK ATTIC — main.js
 // One job: the game loop. It owns the canvas, the clock, scene fades,
 // Nia's walk, and the win sequence — and nothing else.
-// Start: the shed at dusk, Nia, Miso, and a dark lantern.
+// Start: the attic in morning sun, Nia, Miso, and a dark beacon.
 
 import { W, H, TIMING } from './config.js';
 import { world } from './world.js';
@@ -12,6 +12,11 @@ import { sfx } from './audio.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
+
+// Read-only debug handle for the automated playthrough probe (clicks are
+// real mouse events; this only reads state back to assert each step).
+window.__world = world;
+window.__input = input;
 
 // Fit the 960x600 canvas into the window, keeping the 8:5 ratio, so the
 // game fills a 1280x800 screenshot viewport exactly and letterboxes elsewhere.
@@ -46,6 +51,7 @@ function resetGame() {
   world.winProgress = null;
   world.walk = null;
   world.showTitle = false;
+  world.macroView = false;
   world.say(LINES.intro);
 }
 
