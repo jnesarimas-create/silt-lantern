@@ -1,4 +1,4 @@
-// CLOCKWORK ATTIC — input.js
+// SILT LANTERN — input.js
 // One job: mouse and keyboard in, game actions out.
 // Hovering a hotspot shows its verb (LOOK / TAKE / TALK / ...) beside the
 // cursor and turns the cursor into a pointer — the cursor always says what

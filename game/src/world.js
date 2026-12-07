@@ -1,18 +1,16 @@
-// CLOCKWORK ATTIC — world.js
+// SILT LANTERN — world.js
 // One job: the world itself — scenes, hotspots, items, flags, and the chain.
 // Every hotspot carries a verb, a rect, a condition, and what it does.
-// The chain: key -> door -> flask + wick -> beacon -> crank -> sluice -> bell.
-// (Same 7-gate graph, same rects, same 11 hotspots as the R1 build —
-// only the setting, names and lines are re-skinned.)
+// The chain: key -> door -> flask + wick -> lantern -> crank -> gate -> bell.
 
 import { LINES, EXAMINE, misoLine } from './dialogue.js';
 
 export const SCENES = ['shed', 'bank', 'channel'];
 
 export const SCENE_NAMES = {
-  shed: 'The Attic',
-  bank: 'The Balcony',
-  channel: 'The Belfry',
+  shed: 'The Shed',
+  bank: 'The Creek Bank',
+  channel: 'The Channel End',
 };
 
 // A hotspot: id, scene, rect [x,y,w,h], label, verb shown on hover,
@@ -22,7 +20,7 @@ export function buildHotspots() {
     // ---- Scene 1: the shed ----
     {
       id: 'crate', scene: 'shed', rect: [318, 372, 168, 128],
-      label: 'Tool crate', verb: 'LOOK UNDER',
+      label: 'Crate', verb: 'LOOK UNDER',
       glint: [470, 478],
       look: () => EXAMINE.crate(world.flags),
       can: () => !world.flags.hasKey,
@@ -34,7 +32,7 @@ export function buildHotspots() {
     },
     {
       id: 'shelf', scene: 'shed', rect: [86, 138, 190, 130],
-      label: 'Workbench shelf', verb: 'TAKE',
+      label: 'Shelf', verb: 'TAKE',
       glint: [180, 208],
       look: () => EXAMINE.shelf(world.flags),
       can: () => !world.flags.hasFlask || !world.flags.hasWick,
@@ -51,7 +49,7 @@ export function buildHotspots() {
     },
     {
       id: 'door', scene: 'shed', rect: [648, 132, 158, 338],
-      label: 'Attic door', verb: 'UNLOCK',
+      label: 'Shed door', verb: 'UNLOCK',
       glint: [786, 300],
       look: () => EXAMINE.door(world.flags),
       can: () => true,
@@ -67,7 +65,7 @@ export function buildHotspots() {
     },
     {
       id: 'lamp', scene: 'shed', rect: [428, 52, 104, 128],
-      label: 'Hanging lamp', verb: 'LOOK',
+      label: 'Oil lamp', verb: 'LOOK',
       look: () => EXAMINE.lamp(),
       can: () => false,
       action: null,
@@ -97,7 +95,7 @@ export function buildHotspots() {
     },
     {
       id: 'gate', scene: 'bank', rect: [372, 296, 216, 224],
-      label: 'Sluice gate', verb: 'OPEN',
+      label: 'Tide gate', verb: 'OPEN',
       glint: [480, 390],
       look: () => EXAMINE.gate(world.flags),
       can: () => !world.flags.gateOpen,
@@ -109,7 +107,7 @@ export function buildHotspots() {
     },
     {
       id: 'post', scene: 'bank', rect: [706, 108, 128, 412],
-      label: 'Tower beacon', verb: 'LIGHT',
+      label: 'Silt lantern', verb: 'LIGHT',
       glint: [770, 202],
       look: () => EXAMINE.post(world.flags),
       can: () => !world.flags.lanternLit,
@@ -121,16 +119,16 @@ export function buildHotspots() {
     },
     {
       id: 'ferry', scene: 'bank', rect: [130, 300, 220, 100],
-      label: 'Mail airship', verb: 'LOOK',
+      label: 'Ferry', verb: 'LOOK',
       look: () => EXAMINE.ferry(world.flags),
       can: () => false,
       action: null,
     },
     {
       id: 'shed', scene: 'bank', rect: [8, 296, 72, 204],
-      label: 'Attic', verb: 'GO IN',
+      label: 'Shed', verb: 'GO IN',
       glint: [40, 358],
-      look: () => 'The attic, warm lamplight in its window. Miso is in there, judging.',
+      look: () => 'The shed, warm lamplight in its window. Miso is in there, judging.',
       can: () => true,
       action: () => {
         world.requestScene('shed', 60);
@@ -139,7 +137,7 @@ export function buildHotspots() {
     },
     {
       id: 'jetty', scene: 'bank', rect: [812, 420, 148, 140],
-      label: 'Belfry stairs', verb: 'WALK',
+      label: 'Jetty', verb: 'WALK',
       glint: [886, 452],
       look: () => EXAMINE.jetty(),
       can: () => true,
@@ -151,9 +149,9 @@ export function buildHotspots() {
     // ---- Scene 3: the channel end ----
     {
       id: 'back', scene: 'channel', rect: [24, 420, 120, 140],
-      label: 'Back to the balcony', verb: 'WALK',
-      glint: [96, 396],
-      look: () => 'The stone stairs run back down to the balcony, and the attic beyond it.',
+      label: 'Back to the bank', verb: 'WALK',
+      glint: [86, 423],
+      look: () => 'The jetty runs back to the bank, and the shed beyond it.',
       can: () => true,
       action: () => {
         world.requestScene('bank', 80);
@@ -162,7 +160,7 @@ export function buildHotspots() {
     },
     {
       id: 'bell', scene: 'channel', rect: [688, 140, 132, 180],
-      label: 'Tower bell', verb: 'RING',
+      label: 'Ferry bell', verb: 'RING',
       glint: [755, 190],
       look: () => EXAMINE.bell(world.flags),
       can: () => !world.flags.bellRung,
@@ -175,14 +173,14 @@ export function buildHotspots() {
     },
     {
       id: 'ferry2', scene: 'channel', rect: [100, 300, 420, 110],
-      label: 'Mail airship', verb: 'LOOK',
+      label: 'Ferry', verb: 'LOOK',
       look: () => EXAMINE.ferry(world.flags),
       can: () => false,
       action: null,
     },
     {
       id: 'beam', scene: 'channel', rect: [380, 300, 300, 90],
-      label: 'Beacon beam', verb: 'LOOK',
+      label: 'Lantern beam', verb: 'LOOK',
       look: () => EXAMINE.beam(),
       can: () => false,
       action: null,
@@ -217,9 +215,6 @@ export const world = {
   dialogueAt: 0,
   // Cover title lockup: set only by the screenshot poses, never in play.
   showTitle: false,
-  // Macro mechanism close-up (shot 3 pose only): render.js paints the
-  // clockwork full-frame instead of the wide scene.
-  macroView: false,
   // Scene-change request consumed by the loop (lets Nia walk to the exit,
   // then the fade play, before the scene swaps). exitX is where she walks to.
   pendingScene: null,

@@ -1,4 +1,4 @@
-// CLOCKWORK ATTIC — shots.js
+// SILT LANTERN — shots.js
 // One job: the four screenshot poses (?shot=1..4).
 // Each pose sets the game's own state machine deterministically — the shot
 // is the game itself rendering, never an edit or a composite.
@@ -10,9 +10,6 @@
 // The cover keeps what the bounty asks for: a painted scene, the
 // character, three usable-looking hotspots, a dialogue line, and an
 // inventory strip with two objects in it.
-// The four compositions are genuinely different: warm attic interior,
-// bright balcony with canal town, macro clockwork close-up, full-bleed
-// belfry climax.
 
 import { world } from './world.js';
 import { LINES, misoLine } from './dialogue.js';
@@ -29,34 +26,30 @@ function setInventory(items) {
 // so the beam, glints and water shimmer are identical on every capture.
 export function applyShot(n) {
   world.showTitle = false;
-  world.macroView = false;
   if (n === 1) {
-    // COVER — the attic in morning sun: the key taken, the oil flask
-    // just taken, the wick still coiled on the shelf, the door still
-    // shut. Nia big under the title lockup, Miso watching. Three glints
-    // (shelf, door, Miso), two objects in the strip, and the take-flask
-    // line — the exact moment after the flask was picked up.
+    // COVER — the shed at dusk: the key taken, the oil flask just taken,
+    // the wick still coiled on the shelf, the door still shut. Nia big
+    // under the title lockup, Miso watching. Three glints (shelf, door,
+    // Miso), two objects in the strip, and the take-flask line — the
+    // exact moment after the flask was picked up.
     world.scene = 'shed';
     setFlags({ hasKey: true, hasFlask: true });
     setInventory(['key', 'flask']);
     world.showTitle = true;
     world.say(LINES.takeFlask);
   } else if (n === 2) {
-    // THE BALCONY — flask and wick in hand, the crank NOT yet taken, the
-    // sluice shut, the beacon unlit, the airship waiting over the
-    // rooftops. Miso's hint about lighting the beacon — the line this
-    // state actually says in play. Cool blue sky against terracotta
-    // roofs: a different colour temperature from the warm attic.
+    // THE BANK — flask and wick in hand, the crank NOT yet taken, the
+    // gate shut, the post unlit, the ferry riding on the water. Miso's
+    // hint about lighting the lantern — the line this state actually
+    // says in play.
     world.scene = 'bank';
     setFlags({ hasKey: true, doorOpen: true, hasFlask: true, hasWick: true });
     setInventory(['key', 'flask', 'wick']);
     world.say(misoLine(world.flags));
   } else if (n === 3) {
-    // MACRO MECHANISM CLOSE-UP — the clockwork fills the frame: brass
-    // gears, the lit beacon lamp at the main hub, oil flask, wick and
-    // crank laid out on the bench ledge. Everything collected, the
-    // beacon lit, the sluice open — the hands-on mechanism puzzle at
-    // the moment it all comes together.
+    // CLIMAX ONE — the silt lantern lit: the beam lies across the creek
+    // and onto the water, the gate stands open, the ferry turns toward
+    // the light. Everything collected, nothing left glowing but the way on.
     world.scene = 'bank';
     setFlags({
       hasKey: true,
@@ -68,12 +61,12 @@ export function applyShot(n) {
       gateOpen: true,
     });
     setInventory(['key', 'flask', 'wick', 'crank']);
-    world.macroView = true;
-    world.say(LINES.macro);
+    world.say(LINES.lightLantern);
   } else if (n === 4) {
-    // THE WIN — the belfry: the bell rung, the airship sliding into the
-    // lit sky, the compact win plaque over it. No glints anywhere: the
-    // game is over, nothing is left to click but the whole screen.
+    // THE WIN — the channel end: the bell rung, the ferry sliding into
+    // the lit channel, the win banner on its backing card. No glints
+    // anywhere: the game is over, nothing is left to click but the
+    // whole screen.
     world.scene = 'channel';
     setFlags({
       hasKey: true,

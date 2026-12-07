@@ -1,4 +1,4 @@
-// CLOCKWORK ATTIC — audio.js
+// SILT LANTERN — audio.js
 // One job: every sound, synthesized live with WebAudio. No audio files:
 // the game ships no network requests and no media, so all effects are
 // oscillators and filtered noise built at runtime.

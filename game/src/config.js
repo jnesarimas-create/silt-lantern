@@ -1,4 +1,4 @@
-// CLOCKWORK ATTIC — config.js
+// SILT LANTERN — config.js
 // One job: every constant the game shares (canvas size, palette, timing).
 // Canvas is 960x600 (8:5), the exact ratio of the 256x160 judge thumbnail.
 // The canvas bitmap itself is 1280x800; render.js paints the 960x600
@@ -10,30 +10,20 @@ export const H = 600;
 export const DW = 1280;
 export const DH = 800;
 
-// Palette: sunlit clockmaker's attic — warm honey wood and brass against
-// cool morning blue; vermilion Nia; terracotta roofs; teal canal.
-// Warm-vs-cool is the art voice: every scene pairs a warm light pool
-// with a cool blue counterpoint (window sky, canal, shadow).
+// Palette: blue dusk, mustard oilskin, warm amber beam, silt brown, cream type.
 export const PAL = {
-  skyTop: '#5f9fd8',
-  skyMid: '#9cc3e8',
-  skyLow: '#ffd9a0',
-  sunCore: '#ffe9b0',
-  deepWater: '#14454f',
-  water: '#2e7f8a',
-  waterLight: '#6fb3bd',
-  plaster: '#e8d3a8',
-  plasterDark: '#c9a86f',
-  roof: '#c96f4a',
-  roofDark: '#9a4f33',
-  roofFar: '#8a9bb0',
-  wood: '#6b4226',
-  woodDark: '#4a2c17',
-  woodLight: '#a87c4a',
-  // Nia's coat: vermilion, so she reads against honey wood AND blue sky.
-  coat: '#c14b32',
-  coatDark: '#8e2f1e',
-  coatLight: '#e0785a',
+  skyTop: '#16233d',
+  skyMid: '#2e4a6b',
+  skyLow: '#c98d4e',
+  duskPink: '#e8a56b',
+  deepWater: '#12233a',
+  water: '#1d3a58',
+  waterLight: '#3f6b8f',
+  silt: '#6b4f35',
+  siltDark: '#4a3524',
+  wood: '#5d4128',
+  woodDark: '#3e2b1a',
+  woodLight: '#8a6a42',
   mustard: '#d9a441',
   mustardDark: '#a87c2a',
   mustardLight: '#f2c14e',
@@ -44,17 +34,16 @@ export const PAL = {
   ink: '#101623',
   brass: '#d8b25e',
   brassDark: '#9a7a33',
-  leaf: '#3f7a4e',
-  leafDark: '#2a5236',
-  flower: '#d94f3d',
+  leaf: '#2f5d43',
+  leafDark: '#1e402e',
 };
 
 // Timing (ms). Everything answers at once; nothing makes the player wait.
 export const TIMING = {
   fadeMs: 300,        // scene transition fade
   walkMs: 700,        // Nia walks to an exit, then the scene changes
-  beamFlickerMs: 140, // beacon beam shimmer step
-  winMs: 3200,        // airship slides into the belfry
+  beamFlickerMs: 140, // lantern beam shimmer step
+  winMs: 3200,        // ferry slides into the channel
   glintMs: 900,       // hotspot glint pulse
 };
 
@@ -68,7 +57,7 @@ export const TYPE = {
   dialogueSmall: 21,
   label: 20,
   title: 44,
-  titleLockup: 36,
+  titleLockup: 48,
   banner: 40,
   hint: 17,
 };
